@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Incident Reports | CrashEcho</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M8 12h2l1.5-3 2 6 1.5-3H16"/>
+          </svg>
+        </div>
+        <div>
+          <strong>CrashEcho</strong>
+          <span>Traffic Officer</span>
+        </div>
+      </div>
+
+      <div class="nav-label">Operations</div>
+      <a href="/officer.html" class="nav-item">
+        <span class="nav-left">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span>Collision Alerts</span>
+        </span>
+      </a>
+
+      <a href="/map.html" class="nav-item">
+        <span class="nav-left">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Vehicle Map</span>
+        </span>
+      </a>
+
+      <a href="/reports.html" class="nav-item active">
+        <span class="nav-left">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Incident Reports</span>
+        </span>
+      </a>
+
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="user-avatar" id="userAvatar">O</div>
+          <div class="user-meta">
+            <strong id="currentUser">Loading...</strong>
+            <span>TrafficOfficer</span>
+          </div>
+        </div>
+        <button id="logoutBtn" type="button" class="btn btn-logout">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1>Historical Incident Reports</h1>
+          <p>Filter past collision logs by date and severity tier, inspect suppressed Grey counts, and export PDF or Excel files.</p>
+        </div>
+      </header>
+
+      <section class="filter-panel">
+        <div id="filterError" class="error-box" role="alert"></div>
+        <form id="filterForm" class="filter-grid" novalidate>
+          <div class="filter-field">
+            <label for="startDate">Start Date</label>
+            <input id="startDate" type="date" class="form-control" required>
+          </div>
+          <div class="filter-field">
+            <label for="endDate">End Date</label>
+            <input id="endDate" type="date" class="form-control" required>
+          </div>
+          <div class="filter-field">
+            <label for="severitySelect">Severity Tier</label>
+            <select id="severitySelect" class="form-control">
+              <option value="All">All (Collisions + Grey Count)</option>
+              <option value="Red">Red (Critical)</option>
+              <option value="Orange">Orange (Moderate)</option>
+              <option value="Yellow">Yellow (Minor)</option>
+              <option value="Grey">Grey (Suppressed Telemetry)</option>
+            </select>
+          </div>
+          <div class="filter-actions">
+            <button id="applyBtn" type="submit" class="btn btn-primary">Search Records</button>
+            <button id="exportPdfBtn" type="button" class="btn btn-secondary" disabled>Export PDF</button>
+            <button id="exportExcelBtn" type="button" class="btn btn-secondary" disabled>Export Excel</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="tier-strip">
+        <div class="kpi-card">
+          <div class="kpi-label">Collisions (R / O / Y)</div>
+          <div class="kpi-value" id="cntCollisions">0</div>
+        </div>
+        <div class="kpi-card kpi-red">
+          <div class="kpi-label">Red</div>
+          <div class="kpi-value" id="cntRed">0</div>
+        </div>
+        <div class="kpi-card kpi-orange">
+          <div class="kpi-label">Orange</div>
+          <div class="kpi-value" id="cntOrange">0</div>
+        </div>
+        <div class="kpi-card kpi-yellow">
+          <div class="kpi-label">Yellow</div>
+          <div class="kpi-value" id="cntYellow">0</div>
+        </div>
+        <div class="kpi-card kpi-muted">
+          <div class="kpi-label">Grey (Suppressed)</div>
+          <div class="kpi-value" id="cntGrey">0</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2 id="reportHeading">Matching Records</h2>
+          <span id="rowCount" class="count-pill">0 rows</span>
+        </div>
+
+        <div id="emptyState" class="empty-state" style="display:none;">
+          <div class="empty-icon">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+          <h3>No records found</h3>
+          <p>No incidents match the selected date range and severity tier. Export buttons stay disabled until at least one record matches.</p>
+        </div>
+
+        <div id="tableWrap" class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Event ID</th>
+                <th>Timestamp</th>
+                <th>Vehicle</th>
+                <th>Device MAC</th>
+                <th>Detected Sound</th>
+                <th>Confidence</th>
+                <th>Severity</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="reportsBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <script src="/js/reports.js"></script>
+</body>
+</html>

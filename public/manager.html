@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Device Management | CrashEcho</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M8 12h2l1.5-3 2 6 1.5-3H16"/>
+          </svg>
+        </div>
+        <div>
+          <strong>CrashEcho</strong>
+          <span>Device Manager</span>
+        </div>
+      </div>
+
+      <div class="nav-label">Management</div>
+      <button type="button" class="nav-item active" data-tab="vehicles">
+        <span class="nav-left">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>
+          <span>Vehicles</span>
+        </span>
+      </button>
+
+      <button type="button" class="nav-item" data-tab="devices">
+        <span class="nav-left">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+          <span>Edge Devices</span>
+        </span>
+      </button>
+
+      <button type="button" class="nav-item" data-tab="users">
+        <span class="nav-left">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Users</span>
+        </span>
+      </button>
+
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="user-avatar" id="userAvatar">M</div>
+          <div class="user-meta">
+            <strong id="currentUser">Loading...</strong>
+            <span>DeviceManager</span>
+          </div>
+        </div>
+        <button id="logoutBtn" type="button" class="btn btn-logout">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">Vehicles</h1>
+          <p id="pageSubtitle">Create, view, edit, and delete registered fleet vehicles.</p>
+        </div>
+        <button id="addBtn" type="button" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          <span id="addBtnLabel">Add Vehicle</span>
+        </button>
+      </header>
+
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Registered Vehicles</div>
+          <div class="kpi-value" id="kpiVehicles">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Edge Devices</div>
+          <div class="kpi-value" id="kpiDevices">0</div>
+        </div>
+        <div class="kpi-card kpi-teal">
+          <div class="kpi-label">Paired Devices</div>
+          <div class="kpi-value" id="kpiPaired">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Portal Accounts</div>
+          <div class="kpi-value" id="kpiUsers">0</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2 id="sectionTitle">Vehicle Registry</h2>
+          <span id="recordCount" class="count-pill">0 records</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead id="tableHead"></thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add / Edit Modal -->
+  <div id="formModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle">Add Record</h3>
+        <button id="modalClose" type="button" class="icon-close" aria-label="Close">&times;</button>
+      </div>
+      <form id="modalForm" novalidate>
+        <div class="modal-body">
+          <div id="modalError" class="error-box" role="alert"></div>
+          <div id="modalFields"></div>
+        </div>
+        <div class="modal-foot">
+          <button id="modalCancel" type="button" class="btn btn-secondary">Cancel</button>
+          <button id="modalSave" type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="deleteModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal modal-sm">
+      <div class="modal-head">
+        <h3>Confirm Delete</h3>
+        <button id="deleteClose" type="button" class="icon-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="deleteText" style="margin: 0; color: #334155;"></p>
+      </div>
+      <div class="modal-foot">
+        <button id="deleteCancel" type="button" class="btn btn-secondary">Cancel</button>
+        <button id="deleteConfirm" type="button" class="btn btn-danger">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <script src="/js/manager.js"></script>
+</body>
+</html>

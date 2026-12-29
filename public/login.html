@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In | CrashEcho Portal</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="login-shell">
+    <section class="login-brand">
+      <div class="brand-mark">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M8 12h2l1.5-3 2 6 1.5-3H16"/>
+          </svg>
+        </div>
+        <span>CrashEcho</span>
+      </div>
+
+      <div class="brand-hero">
+        <div class="brand-pill">Acoustic Collision Detection Portal</div>
+        <h1>Faster crash verification, fewer false dispatches.</h1>
+        <p>Central web workspace for monitoring in-vehicle Raspberry Pi 4 acoustic alerts and managing registered vehicles, edge devices, and portal accounts.</p>
+        <div class="brand-points">
+          <div class="brand-point"><span class="brand-dot"></span><span>Severity-tiered collision alerts (Red, Orange, Yellow)</span></div>
+          <div class="brand-point"><span class="brand-dot"></span><span>In-memory edge audio processing with no raw audio uploads</span></div>
+          <div class="brand-point"><span class="brand-dot"></span><span>Role-separated access for Traffic Officer and Device Manager</span></div>
+        </div>
+      </div>
+
+      <div class="brand-foot">CrashEcho | Universiti Malaysia Terengganu (FSKM)</div>
+    </section>
+
+    <section class="login-panel">
+      <div class="login-card">
+        <h2>Welcome back</h2>
+        <p class="login-sub">Sign in with your assigned CrashEcho account.</p>
+
+        <div id="loginError" class="error-box" role="alert"></div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text" class="form-control" placeholder="Enter your username" autocomplete="username" required>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="pwd-wrap">
+              <input id="password" name="password" type="password" class="form-control" placeholder="Enter your password" autocomplete="current-password" required>
+              <button id="togglePwd" type="button" class="pwd-toggle">Show</button>
+            </div>
+          </div>
+
+          <button id="submitBtn" type="submit" class="btn btn-primary btn-full">Sign In</button>
+        </form>
+
+        <div class="demo-box">
+          <strong>Demo accounts</strong><br>
+          Device Manager: <span class="mono">manager</span> / <span class="mono">Manager@123</span><br>
+          Traffic Officer: <span class="mono">officer</span> / <span class="mono">Officer@123</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/js/login.js"></script>
+</body>
+</html>
